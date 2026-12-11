@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，对任意阶数的复矩阵，连续两次施加任意 PPT 映射，是否都会消除该系统与任意有限维辅助系统之间的纠缠。若猜想成立，两次施加就是对所有阶数都适用的统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "System size one and auxiliary size one are included. Zero inputs and the zero map are allowed. The finite decomposition may be empty, representing the zero matrix, which also admits a decomposition with a single zero product.",
+        "correspondence": {
+          "conclusion": "The square under composition is complex entanglement breaking: each positive semidefinite amplified input has an output that is a finite sum of tensor products of complex positive semidefinite matrices.",
+          "correspondence": "Product indices implement the amplification by applying the map to the system slices with the auxiliary indices fixed. The Choi definition uses a matrix unit for the input indices, and its partial transpose exchanges only those indices. Kronecker products and a finite sum implement separability.",
+          "definitions": "The paper defines complete positivity and the input-first Choi matrix in Section Three, the separable cone in Section Six, entanglement breaking in Section Eight and the PPT condition in Section Nine, subsection One.",
+          "hypotheses": "The map is complex linear and its domain and codomain are the same full matrix algebra in positive dimension. It must preserve positivity under all positive-dimensional amplifications and have a positive semidefinite input partial transpose of its Choi matrix.",
+          "reviewer": "site-review-WTxfmaTmH_ScCC7GPW3lj9lFdb7yLrdjSqcwzaeR3Vs",
+          "scope": "The source registers the all-dimensions complex PPT-squared conjecture originally attributed to Matthias Christandl. The authors’ separate equivalence question and the field-specific IPT conjectures have their own source positions.",
+          "source_statement": "Conjecture Nine dot Five on page twenty-three of the May 2023 arXiv revision asserts entanglement breaking of the square of every PPT self-map of a full complex matrix algebra."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and uses complex linear maps, positive semidefiniteness, standard matrix units, product indices, and finite sums of Kronecker products. The definitions are internal to the statement and no equivalence theorem is assumed.",
+        "domains": "The scalar field is the complex numbers. The system and auxiliary matrix sizes are arbitrary positive integers. Test matrices range over the full positive semidefinite cone on the product, and separable factors have the two corresponding matrix sizes.",
+        "evidence": {
+          "audit_sha256": "27e1f358e64939e3a81287e5d7d2e711cf11a2580f0fd5123616f544c4214316",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee20db8be0cb2ae109ba5d0343db9cc6a470facbac147767fc1cd96a7ae6ecaf"
+        },
+        "nonvacuity": "The zero map meets both PPT requirements in every size. The identity map in size one also meets them, and a nonzero positive input already occurs at system and auxiliary size one.",
+        "preparer": "site-publication-199e8237ee1cfd55eafb3c5a724eae7df0970621",
+        "reviewer": "site-review-WTxfmaTmH_ScCC7GPW3lj9lFdb7yLrdjSqcwzaeR3Vs",
+        "source_sha256": "911803dce5e80c4f07b343823da261c6a0b2aeddf77a018f00e9d0bb5554a65c",
+        "target_digest": "cb3bcf1c15738958706aa58052da68c135e1a0cd4c4725c03bfe6c01375c82cf"
+      },
       "source": {
         "authors": [
           "Matthias Christandl"
@@ -34,7 +58,7 @@
         "revision": "199e8237ee1cfd55eafb3c5a724eae7df0970621",
         "sha256": "911803dce5e80c4f07b343823da261c6a0b2aeddf77a018f00e9d0bb5554a65c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb3bcf1c15738958706aa58052da68c135e1a0cd4c4725c03bfe6c01375c82cf"
     }
   }
