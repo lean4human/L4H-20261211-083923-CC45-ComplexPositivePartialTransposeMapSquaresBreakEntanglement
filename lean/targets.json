@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083923-CC45-ComplexPositivePartialTransposeMapSquaresBreakEntanglement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every complex-linear PPT map $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$, the composite $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb C$.",
+          "title": "The complex PPT-squared conjecture",
+          "value": "The conjecture asks whether two successive applications of any complex-linear PPT map break entanglement with every finite auxiliary system, in every matrix size. An affirmative answer would give a uniform bound of two applications under the stated hypothesis."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$ 和每个复线性 PPT 映射 $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$，复合映射 $\\Phi\\circ\\Phi$ 在复数域上破坏纠缠。",
+          "title": "复数域 PPT 平方猜想",
+          "value": "这个猜想问的是，对任意阶数的复矩阵，连续两次施加任意 PPT 映射，是否都会消除该系统与任意有限维辅助系统之间的纠缠。若猜想成立，两次施加就是对所有阶数都适用的统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthias Christandl"
+        ],
+        "locator": "Section Nine, subsection Two, page twenty-three, Conjecture Nine dot Five and its introductory paragraph",
+        "path": "README.md",
+        "prior_credit": "Matthias Christandl posed the conjecture at the workshop on operator structures in quantum information theory at the Banff Research Station in February and March 2012. Chiribella, Davidson, Paulsen, and Rahaman record that attribution immediately before stating it.",
+        "revision": "199e8237ee1cfd55eafb3c5a724eae7df0970621",
+        "sha256": "911803dce5e80c4f07b343823da261c6a0b2aeddf77a018f00e9d0bb5554a65c"
+      },
+      "state": "preparing",
+      "target_digest": "cb3bcf1c15738958706aa58052da68c135e1a0cd4c4725c03bfe6c01375c82cf"
+    }
+  }
 }
