@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive dimensions include dimension one. Zero-dimensional matrix spaces are outside the source domain and zero input is allowed in all positive dimensions.",
+      "clause": "complex-ppt-square",
+      "conclusion": "The proposition states that the composite of the map with itself breaks complex entanglement for every auxiliary size and positive input, in the forward direction from PPT.",
+      "definitions": "The local PPT predicate uses complete positivity and the input-first Choi partial transpose. The output map is squared by ordinary composition of the map with itself.",
+      "dependencies": "The target uses Mathlib matrix and linear-map operations. Neither the three-dimensional result nor the separate theorem on equivalence is an input.",
+      "hypotheses": "Complex linearity and the two PPT conditions are the full map assumptions. No unitality, trace preservation, idempotence or transpose invariance is required.",
+      "nonvacuity": "In every positive system dimension the zero map is PPT. The identity map in system dimension one is a nonzero PPT example.",
+      "quantifiers": "The universal quantifiers range over every positive natural number and every complex linear endomorphism of the full matrix algebra in that dimension.",
+      "scope_and_credit": "Page twenty-three states the complex PPT-squared conjecture and explicitly credits Matthias Christandl’s 2012 presentation immediately before the statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Auxiliary size one is included and tests ordinary positivity. The zero input remains admissible and its image is zero by linearity.",
+      "clause": "complete-positivity",
+      "conclusion": "Each amplified output is positive semidefinite, as in the definition in Section Three. This clause supplies the positivity premise used in Conjecture Nine dot Five.",
+      "definitions": "The amplification applies the complex linear map to the system matrix obtained by fixing the two auxiliary indices. Its result supplies the corresponding system entries.",
+      "dependencies": "The local amplification is given entry by entry on matrices indexed by the product of the system and auxiliary finite types, using Mathlib linear maps.",
+      "hypotheses": "The input may be any Hermitian positive semidefinite matrix, including singular and unnormalized matrices. Complete positivity is the first conjunct of PPT.",
+      "nonvacuity": "For each positive system and auxiliary size, the product identity matrix is a nonzero positive semidefinite input. The zero map passes all these tests.",
+      "quantifiers": "For each positive auxiliary size, complete positivity tests every complex positive semidefinite matrix on the joint system and auxiliary space.",
+      "scope_and_credit": "This is Chiribella and coauthors’ Section Three convention for the amplification used in the complete positivity assumption, specialized to square complex matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For system size one the transpose leaves the single Choi entry unchanged. Positive semidefiniteness allows a zero or singular partially transposed Choi matrix.",
+      "clause": "input-partial-transpose",
+      "conclusion": "The resulting property is the positive partial transpose condition for the map used in the premise. Equality with its partial transpose is a separate, stronger condition.",
+      "definitions": "Each Choi entry is the output matrix entry of the image of its input matrix unit. Transposing the first tensor factor exchanges only the two input indices without conjugation.",
+      "dependencies": "The standard matrix unit is the Lean matrix with a single unit entry, and the local Choi partial transpose swaps the first component of its paired row and column indices.",
+      "hypotheses": "The hypothesis is positivity after partial transposition together with complete positivity. Complete positivity already supplies positivity of the untransposed Choi matrix.",
+      "nonvacuity": "The zero map has a zero Choi matrix. The size-one identity has a positive Choi entry fixed by the partial transpose.",
+      "quantifiers": "The Choi matrix uses all ordered pairs of standard input matrix units. Its partial transpose condition is required of each PPT candidate map.",
+      "scope_and_credit": "The Choi convention is from Section Three and the PPT criterion is from Section Nine, subsection One. The two IPT conjectures use the stronger invariance condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty index type gives the zero sum. This includes the zero output and agrees with the source cone since a single product with a zero factor also gives zero.",
+      "clause": "complex-separability",
+      "conclusion": "The amplified square equals a finite sum of Kronecker products with both factors positive semidefinite at each index, which is precisely complex entanglement breaking.",
+      "definitions": "Complex separability is an exact finite sum of products of complex positive semidefinite factors on the system and the auxiliary space, respectively.",
+      "dependencies": "The definition uses Mathlib composition, positive semidefiniteness and the multiplication Kronecker product. There is no need to assume a Choi separability criterion.",
+      "hypotheses": "The input lies in the full joint positive semidefinite cone. This clause requires neither trace normalization nor an already separable input.",
+      "nonvacuity": "The property is tested on nonzero positive inputs as well as zero. A nonzero product identity input is available in every positive pair of dimensions.",
+      "quantifiers": "After the PPT premise, every positive auxiliary size and every positive semidefinite input are quantified universally. The number and factors of the sum may depend on both.",
+      "scope_and_credit": "The separable cone is in Section Six and entanglement breaking is in Section Eight, with the complex field and the squared map required by Conjecture Nine dot Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee20db8be0cb2ae109ba5d0343db9cc6a470facbac147767fc1cd96a7ae6ecaf",
+  "repository": "lean4human/L4H-20261211-083923-CC45-ComplexPositivePartialTransposeMapSquaresBreakEntanglement",
+  "reviewer_operation": "site-review-WTxfmaTmH_ScCC7GPW3lj9lFdb7yLrdjSqcwzaeR3Vs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page twenty-three of the fixed paper separately states Conjecture Nine dot Five about the square of every PPT self-map of a full complex matrix algebra. The complete proposition in the frozen manuscript and Lean target retains arbitrary positive system sizes, complex linearity, complete positivity in all positive auxiliary sizes, and positivity after ordinary transposition on the Choi input factor. The conclusion tests the square on all positive semidefinite inputs in all positive auxiliary sizes and asks for a finite complex separable decomposition. Sections Three, Six, Eight and Nine supply exactly those definitions. Page twenty-four formulates the two IPT-squared variants and page twenty-five asks whether the conjectures are equivalent. The frozen target asserts the original complex PPT-squared conjecture, with each of its hypotheses and its full conclusion accounted for.",
+  "source_digest": "911803dce5e80c4f07b343823da261c6a0b2aeddf77a018f00e9d0bb5554a65c",
+  "target_id": "proposition"
+}
