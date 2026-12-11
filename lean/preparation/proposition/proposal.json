@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ and every complex-linear PPT map $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$, the composite $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb C$.",
+      "id": "complex-ppt-square",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ),\n      let amplify (Ψ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)\n          (r : ℕ) (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) :\n          Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ :=\n        fun a b => Ψ (fun i j => P (i, a.2) (j, b.2)) a.1 b.1\n      let choi : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun a b => Φ (Matrix.single a.1 b.1 1) a.2 b.2\n      let choiPT : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun a b => choi (b.1, a.2) (a.1, b.2)\n      let isPPT : Prop :=\n        (∀ (r : ℕ), 0 < r →\n          ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ),\n            P.PosSemidef → (amplify Φ r P).PosSemidef) ∧\n        choiPT.PosSemidef\n      isPPT →\n        ∀ (r : ℕ), 0 < r →\n          ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ), P.PosSemidef →\n            ∃ (k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ)\n                (B : Fin k → Matrix (Fin r) (Fin r) ℂ),\n              (∀ j : Fin k, (A j).PosSemidef ∧ (B j).PosSemidef) ∧\n              amplify (Φ ∘ₗ Φ) r P = ∑ j : Fin k, Matrix.kroneckerMap (· * ·) (A j) (B j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M_n(\\mathbb C)$ for the full algebra of complex matrices of size $n$ and $X\\succeq 0$ for Hermitian positive semidefiniteness. Let $\\mathrm{id}_r$ be the identity map on $M_r(\\mathbb C)$. Complete positivity of $\\Phi$ means that for every integer $r\\ge 1$ and every $P\\succeq 0$ in $M_n(\\mathbb C)\\otimes M_r(\\mathbb C)$, one has $(\\Phi\\otimes\\mathrm{id}_r)(P)\\succeq 0$.",
+      "id": "complete-positivity",
+      "lean_fragment": "let amplify (Ψ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)\n          (r : ℕ) (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) :\n          Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ :=\n        fun a b => Ψ (fun i j => P (i, a.2) (j, b.2)) a.1 b.1\n      let choi : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun a b => Φ (Matrix.single a.1 b.1 1) a.2 b.2\n      let choiPT : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun a b => choi (b.1, a.2) (a.1, b.2)\n      let isPPT : Prop :=\n        (∀ (r : ℕ), 0 < r →\n          ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ),\n            P.PosSemidef → (amplify Φ r P).PosSemidef)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $E_{ij}$ be the standard matrix units, let $C_\\Phi=\\sum_{i,j=1}^{n}E_{ij}\\otimes\\Phi(E_{ij})$ be the Choi matrix, and let $T$ be ordinary matrix transposition. The map $\\Phi$ is PPT if it is completely positive and $(T\\otimes\\mathrm{id}_n)(C_\\Phi)\\succeq 0$.",
+      "id": "input-partial-transpose",
+      "lean_fragment": "let choi : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun a b => Φ (Matrix.single a.1 b.1 1) a.2 b.2\n      let choiPT : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun a b => choi (b.1, a.2) (a.1, b.2)\n      let isPPT : Prop :=\n        (∀ (r : ℕ), 0 < r →\n          ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ),\n            P.PosSemidef → (amplify Φ r P).PosSemidef) ∧\n        choiPT.PosSemidef\n      isPPT →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complex-linear map $\\Psi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$ is entanglement breaking over $\\mathbb C$ if for every integer $r\\ge 1$ and every $P\\succeq 0$ in $M_n(\\mathbb C)\\otimes M_r(\\mathbb C)$, the matrix $(\\Psi\\otimes\\mathrm{id}_r)(P)$ is complex separable. Explicitly, for each such $r$ and $P$ there exist a nonnegative integer $k$ and positive semidefinite matrices $A_j\\in M_n(\\mathbb C)$ and $B_j\\in M_r(\\mathbb C)$ for $1\\le j\\le k$ with\n$$\n(\\Psi\\otimes\\mathrm{id}_r)(P)=\\sum_{j=1}^{k} A_j\\otimes B_j .\n$$\nThe empty sum represents the zero matrix.",
+      "id": "complex-separability",
+      "lean_fragment": "isPPT →\n        ∀ (r : ℕ), 0 < r →\n          ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ), P.PosSemidef →\n            ∃ (k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ)\n                (B : Fin k → Matrix (Fin r) (Fin r) ℂ),\n              (∀ j : Fin k, (A j).PosSemidef ∧ (B j).PosSemidef) ∧\n              amplify (Φ ∘ₗ Φ) r P = ∑ j : Fin k, Matrix.kroneckerMap (· * ·) (A j) (B j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-199e8237ee1cfd55eafb3c5a724eae7df0970621",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the conjecture with arbitrary positive matrix and auxiliary sizes, the input partial transpose of the Choi matrix, and separability in the full positive semidefinite cone.",
+      "credit": "Chiribella, Davidson, Paulsen, and Rahaman record the conjecture in their 2023 paper and credit Matthias Christandl with posing it at the 2012 Banff workshop on operator structures in quantum information theory.",
+      "motivation": "The conjecture asks whether applying any complex linear map with positive partial transpose twice destroys entanglement between the matrix system and every finite auxiliary system, uniformly in the matrix size.",
+      "statement": "For every positive integer $n$ and every complex-linear PPT map $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$, the composite $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb C$.",
+      "title": "The complex PPT-squared conjecture"
+    },
+    "zh": {
+      "contribution": "冻结命题量化所有正矩阵维数与正辅助维数，以 Choi 矩阵的输入因子部分转置及完全正性为前提，并在整个半正定锥上用有限半正定张量积和表达复可分性。",
+      "credit": "Chiribella、Davidson、Paulsen 和 Rahaman 在二〇二三年的论文中记录了此猜想，并将最初提问归于 Matthias Christandl。他于二〇一二年在班夫量子信息论中的算子结构研讨会上提出该猜想。",
+      "motivation": "这个猜想问的是，在任意正阶复矩阵代数上，将任意满足正部分转置条件的复线性映射连续施加两次，是否总能消除该系统与任意有限维辅助系统之间的纠缠。",
+      "statement": "对每个正整数 $n$ 和每个复线性 PPT 映射 $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$，复合映射 $\\Phi\\circ\\Phi$ 在复数域上破坏纠缠。",
+      "title": "复数域 PPT 平方猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083923-CC45-ComplexPositivePartialTransposeMapSquaresBreakEntanglement",
+  "review_scope": {
+    "boundary_cases": "System size one and auxiliary size one are included. Zero inputs and the zero map are allowed. The finite decomposition may be empty, representing the zero matrix, which also admits a decomposition with a single zero product.",
+    "correspondence": {
+      "conclusion": "The square under composition is complex entanglement breaking: each positive semidefinite amplified input has an output that is a finite sum of tensor products of complex positive semidefinite matrices.",
+      "correspondence": "Product indices implement the amplification by applying the map to the system slices with the auxiliary indices fixed. The Choi definition uses a matrix unit for the input indices, and its partial transpose exchanges only those indices. Kronecker products and a finite sum implement separability.",
+      "definitions": "The paper defines complete positivity and the input-first Choi matrix in Section Three, the separable cone in Section Six, entanglement breaking in Section Eight and the PPT condition in Section Nine, subsection One.",
+      "hypotheses": "The map is complex linear and its domain and codomain are the same full matrix algebra in positive dimension. It must preserve positivity under all positive-dimensional amplifications and have a positive semidefinite input partial transpose of its Choi matrix.",
+      "reviewer": "site-review-WTxfmaTmH_ScCC7GPW3lj9lFdb7yLrdjSqcwzaeR3Vs",
+      "scope": "The source registers the all-dimensions complex PPT-squared conjecture originally attributed to Matthias Christandl. The authors’ separate equivalence question and the field-specific IPT conjectures have their own source positions.",
+      "source_statement": "Conjecture Nine dot Five on page twenty-three of the May 2023 arXiv revision asserts entanglement breaking of the square of every PPT self-map of a full complex matrix algebra."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and uses complex linear maps, positive semidefiniteness, standard matrix units, product indices, and finite sums of Kronecker products. The definitions are internal to the statement and no equivalence theorem is assumed.",
+    "domains": "The scalar field is the complex numbers. The system and auxiliary matrix sizes are arbitrary positive integers. Test matrices range over the full positive semidefinite cone on the product, and separable factors have the two corresponding matrix sizes.",
+    "nonvacuity": "The zero map meets both PPT requirements in every size. The identity map in size one also meets them, and a nonzero positive input already occurs at system and auxiliary size one.",
+    "preparer": "site-publication-199e8237ee1cfd55eafb3c5a724eae7df0970621",
+    "reviewer": "site-review-WTxfmaTmH_ScCC7GPW3lj9lFdb7yLrdjSqcwzaeR3Vs",
+    "source_sha256": "911803dce5e80c4f07b343823da261c6a0b2aeddf77a018f00e9d0bb5554a65c",
+    "target_digest": "cb3bcf1c15738958706aa58052da68c135e1a0cd4c4725c03bfe6c01375c82cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthias Christandl"
+    ],
+    "locator": "Section Nine, subsection Two, page twenty-three, Conjecture Nine dot Five and its introductory paragraph",
+    "path": "README.md",
+    "prior_credit": "Matthias Christandl posed the conjecture at the workshop on operator structures in quantum information theory at the Banff Research Station in February and March 2012. Chiribella, Davidson, Paulsen, and Rahaman record that attribution immediately before stating it.",
+    "revision": "199e8237ee1cfd55eafb3c5a724eae7df0970621",
+    "sha256": "911803dce5e80c4f07b343823da261c6a0b2aeddf77a018f00e9d0bb5554a65c"
+  },
+  "source_digest": "911803dce5e80c4f07b343823da261c6a0b2aeddf77a018f00e9d0bb5554a65c",
+  "sources": {
+    "README.md": {
+      "sha256": "911803dce5e80c4f07b343823da261c6a0b2aeddf77a018f00e9d0bb5554a65c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- The complex PPT-squared conjecture of Matthias Christandl. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ),\n      let amplify (Ψ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ)\n          (r : ℕ) (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ) :\n          Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ :=\n        fun a b => Ψ (fun i j => P (i, a.2) (j, b.2)) a.1 b.1\n      let choi : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun a b => Φ (Matrix.single a.1 b.1 1) a.2 b.2\n      let choiPT : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n        fun a b => choi (b.1, a.2) (a.1, b.2)\n      let isPPT : Prop :=\n        (∀ (r : ℕ), 0 < r →\n          ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ),\n            P.PosSemidef → (amplify Φ r P).PosSemidef) ∧\n        choiPT.PosSemidef\n      isPPT →\n        ∀ (r : ℕ), 0 < r →\n          ∀ (P : Matrix (Fin n × Fin r) (Fin n × Fin r) ℂ), P.PosSemidef →\n            ∃ (k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ)\n                (B : Fin k → Matrix (Fin r) (Fin r) ℂ),\n              (∀ j : Fin k, (A j).PosSemidef ∧ (B j).PosSemidef) ∧\n              amplify (Φ ∘ₗ Φ) r P = ∑ j : Fin k, Matrix.kroneckerMap (· * ·) (A j) (B j)\n",
+    "state": "preparing",
+    "target_digest": "cb3bcf1c15738958706aa58052da68c135e1a0cd4c4725c03bfe6c01375c82cf"
+  },
+  "target_id": "proposition"
+}
